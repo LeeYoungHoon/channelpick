@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toss-Up for Android — Privacy Policy &amp; Support</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:       #c8961e;
+      --gold-light: #e8b84b;
+      --gold-dim:   #d1a652;
+      --bg:         #080808;
+      --bg2:        #101010;
+      --line:       #1e1e1e;
+      --text:       #c8c0b0;
+      --muted:      #afa598;
+      --font-serif: Georgia, serif;
+      --font-mono:  ui-monospace, Menlo, monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-serif);
+      font-size: 18px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── 배경 노이즈 ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── 상단 골드 라인 ── */
+    .top-bar {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* ── 헤더 ── */
+    header {
+      position: relative;
+      z-index: 1;
+      padding: 48px 22px 38px;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .coin-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: conic-gradient(
+        #f5c842 0deg, #ffe066 40deg, #d4a017 80deg,
+        #f5c842 120deg, #ffe47a 160deg, #c8900a 200deg,
+        #f5c842 240deg, #ffe066 280deg, #d4a017 320deg, #f5c842 360deg
+      );
+      box-shadow: 0 0 0 3px #7a5500, 0 0 24px rgba(200,150,30,0.25);
+      margin: 0 auto 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+    }
+
+    .app-name {
+      font-size: clamp(36px, 6vw, 56px);
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      color: #fff;
+    }
+
+    .app-name span {
+      color: var(--gold-light);
+    }
+
+    .app-tagline {
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* ── 메인 컨테이너 ── */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 24px 32px;
+    }
+
+    /* ── 섹션 ── */
+    section {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    section:last-child { border-bottom: none; }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      color: var(--gold-dim);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 28px;
+      font-weight: 400;
+      color: #fff;
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+    }
+
+    p {
+      color: var(--text);
+      font-size: 17px;
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* ── Contact 카드 ── */
+    .contact-card {
+      margin-top: 28px;
+      background: var(--bg2);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .contact-card .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    .contact-card a {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--gold-light);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--gold-dim);
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .contact-card a:hover {
+      color: #fff;
+      border-color: #fff;
+    }
+
+    /* ── 버전 배지 ── */
+    .version-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 6px 14px;
+      border-radius: 2px;
+      margin-top: 16px;
+    }
+
+    /* ── 푸터 ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 32px 20px;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    .bottom-bar {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+    }
+  
+    .coin-icon { color:#704410; border:3px double #86550e; text-shadow:0 1px #ffe497 }
+    .section-label { letter-spacing:.17em; line-height:1.6; margin-bottom:10px }
+    a { color:var(--gold-light); text-underline-offset:4px; overflow-wrap:anywhere }
+    a:hover { color:#fff }
+    a:focus-visible { outline:2px solid #fff; outline-offset:4px }
+    strong { color:#f1e6d1; font-weight:600 }
+    .contact-card { padding:18px 20px; margin-top:16px; gap:12px }
+    .review { font:12px/1.6 var(--font-mono); color:#ebcf94; text-align:center;
+      padding:10px 16px; background:#201a0e; letter-spacing:.055em }
+    .version-badge { color:#e6c58a; border-color:#584329; line-height:1.6 }
+    h2 { font-size:clamp(24px,5vw,29px); line-height:1.3; letter-spacing:.015em }
+    nav { display:flex; justify-content:center; flex-wrap:wrap; gap:6px 20px; margin-top:22px }
+    nav a { font:13px/2 var(--font-mono) }
+    .app-tagline { line-height:1.8; letter-spacing:.13em }
+    section { scroll-margin-top:10px }
+    footer { line-height:1.9 }
+    @media(max-width:440px) {
+      header { padding:32px 18px 24px }
+      .coin-icon { width:56px; height:56px; margin-bottom:16px }
+      main { padding-inline:20px }
+      section { padding:28px 0 }
+      p { font-size:16px; line-height:1.7 }
+      .contact-card a { letter-spacing:normal }
+    }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
+    @media print {
+      * { color:black!important; background:none!important; box-shadow:none!important }
+      body::before, nav, .coin-icon { display:none }
+      header, section { padding:14px 0 }
+      main { max-width:100% }
+      h2 { break-after:avoid }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="top-bar"></div>
+
+  <header>
+    <div class="coin-icon" aria-hidden="true">★</div>
+    <h1 class="app-name">Toss-<span>Up</span></h1>
+    <p class="app-tagline">Android · Privacy Policy &amp; Support</p>
+    <nav aria-label="On this page">
+      <a href="#game">Game data</a><a href="#ads">Ads</a>
+      <a href="#choices">Choices</a><a href="#games">Play Games</a><a href="#support">Support</a>
+    </nav>
+  </header>
+  <main>
+    <section id="game">
+      <p class="section-label">01 — Game data</p>
+      <h2>What your phone remembers</h2>
+      <p>You can flip a coin and play Dozer without creating a Toss-Up account. Coin Flip keeps your last five results and heads and tails counts in memory. Reset clears these results.</p>
+      <p>To resume Dozer, the app saves the board, including any gold bar, your coin balance and refill time, current, best and lifetime scores, and Coin Shower progress and pending bonuses. It also remembers your last game mode and sound preference.</p>
+      <p><strong>New game</strong> starts a fresh board with 50 coins. It keeps your best and lifetime scores, Coin Shower progress and any uncollected gold bar.</p>
+    </section>
+    <section id="ads">
+      <p class="section-label">02 — Advertising</p>
+      <h2>When ads appear</h2>
+      <p>Toss-Up uses Google AdMob. You may see an ad below the game or a full-screen ad when you reset. You can choose to watch a rewarded ad to drop a gold bar. The app can request ads in advance and saves a timestamp to space out full-screen reset ads.</p>
+      <p>Google describes the following data as collected and shared by its Mobile Ads SDK for advertising, analytics and fraud prevention. The details can vary with your device, settings and the ads served.</p>
+      <p><strong>Network and identifiers.</strong> Your IP address may be used to estimate your general location. Identifiers can include the Android advertising ID, app set ID and, where applicable, identifiers associated with signed-in accounts.</p>
+      <p><strong>Interactions and diagnostics.</strong> Examples include app launches, taps, video views, crash logs and performance information. Google describes TLS protection in its <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Mobile Ads SDK disclosure</a>.</p>
+      <p><a href="https://policies.google.com/technologies/partner-sites">How Google uses data from apps</a> · <a href="https://policies.google.com/privacy">Google Privacy Policy</a></p>
+    </section>
+    <section id="choices">
+      <p class="section-label">03 — Your choices</p>
+      <h2>Review your ad preferences</h2>
+      <p>Toss-Up uses Google’s User Messaging Platform to check your consent status and show a form when required. The app requests ads only when the consent service indicates that it may do so. This does not by itself mean you agreed to personalized ads. A form may not appear on every launch.</p>
+      <p>When available, tap the <strong>ⓘ</strong> button and choose <strong>Ad privacy choices</strong> to review your settings. The options shown depend on the privacy messages applicable to you.</p>
+    </section>
+    <section id="games">
+      <p class="section-label">04 — Google Play Games</p>
+      <h2>Online leaderboards</h2>
+      <p>Online rankings are planned for Android. Availability depends on your version of Toss-Up.</p>
+      <p><strong>If online rankings are disabled</strong> in your version, tapping the trophy shows a setup notice. Toss-Up does not submit scores to Google Play Games in that configuration.</p>
+      <p><strong>If online rankings are enabled,</strong> the following describes how Google Play Games works in Toss-Up. Signing in does not by itself link your saved scores.</p>
+      <p><strong>Signing in.</strong> Google Play Games may try to authenticate your player profile when you launch the game. You can play locally without linking your scores. If you tap the trophy and are not signed in, Toss-Up may ask you to sign in.</p>
+      <p><strong>Choosing a profile.</strong> Toss-Up reads the current player ID to check which profile is active. For an unlinked save, it shows the player’s display name and asks whether to link your scores. Choose <strong>View only</strong> to see the leaderboards without linking this save or submitting its scores. Google still handles authentication and leaderboard requests.</p>
+      <p><strong>Linking scores.</strong> Choose <strong>Link</strong> to store the player ID with your local save. Toss-Up can then submit your best single-game score (BEST) and cumulative score (TOTAL) to Google Play Games for ranking. These submissions include scores you earned before linking. They do not upload your board layout.</p>
+      <p><strong>Automatic updates.</strong> When either score increases, Toss-Up can send both scores again while the linked player is active. It remembers the last successfully submitted values and may retry when you open the rankings, return to the app or continue playing. A different player can view the rankings but cannot receive this save’s scores.</p>
+      <p><strong>Visibility.</strong> Your profile and scores may be visible to others depending on your <a href="https://support.google.com/googleplay/answer/3129346?hl=en">Play Games privacy settings</a>. Google manages the online records.</p>
+    </section>
+    <section id="storage">
+      <p class="section-label">05 — Retention &amp; deletion</p>
+      <h2>Clear your saved game</h2>
+      <p>Saved settings and progress persist between sessions until replaced or cleared. To remove the app’s local data, <a href="https://support.google.com/android/answer/7431795">clear storage</a> for Toss-Up in Android settings or uninstall the app. Clearing storage removes your saved game.</p>
+      <p>If you have linked your scores, starting a new game keeps the linked player ID. Clearing app storage removes the local link along with your saved game. This does not delete scores already submitted to Google. See <a href="https://support.google.com/googleplay/answer/9130646?hl=en">how to delete Play Games data</a>. If rankings are enabled and the local link remains, new score updates can be sent again for the linked player.</p>
+      <p>Android backup is allowed. Depending on your device and backup settings, Android may back up or transfer app data, including saved preferences and any local player link, and restore it later. Clearing local data does not necessarily delete backups or records held by Google.</p>
+      <p><a href="https://support.google.com/android/answer/2819582">Manage Android backups</a> · <a href="https://policies.google.com/technologies/retention">How Google retains data</a></p>
+    </section>
+    <section id="support">
+      <p class="section-label">06 — Support</p>
+      <h2>Privacy questions or an ad to report?</h2>
+      <p>For Android support, privacy questions or data deletion requests, email us below. We receive your email address, message and any attachments you send. For an ad report, include when it appeared and what concerned you. Please leave out passwords and other sensitive details.</p>
+
+      <div class="contact-card">
+        <span class="dot" aria-hidden="true"></span><a href="mailto:nemestar@gmail.com">nemestar@gmail.com</a>
+      </div>
+      <div class="version-badge">Toss-Up · Android · com.ghost3d.tossup</div>
+    </section>
+  </main>
+  <footer>Toss-Up for Android<br><a href="#top">Back to top ↑</a></footer>
+  <div class="bottom-bar"></div>
+</body>
+</html>
